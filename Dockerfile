@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 
-ARG NODE_VERSION=26.12.1
+ARG NODE_VERSION=26.15.1
 
-FROM node:${NODE_VERSION}-bookworm-slim@sha256:28147155d47dc31abe0a46e0d12b59b2fb3d0a2dcc5dc65fce76a074180b16fe AS deps
+FROM node:${NODE_VERSION}-bookworm-slim@sha256:f0998f07e1c8e9b5a537a36d4ca451c4a396716763543034a03d417f437af702 AS deps
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN npm install --global --ignore-scripts "$(node -p 'require("./package.json").packageManager')"
@@ -18,7 +18,7 @@ RUN pnpm build
 RUN pnpm tsc --project tsconfig.server.json --outDir distServer
 RUN pnpm prune --prod
 
-FROM node:${NODE_VERSION}-bookworm-slim@sha256:28147155d47dc31abe0a46e0d12b59b2fb3d0a2dcc5dc65fce76a074180b16fe AS runner
+FROM node:${NODE_VERSION}-bookworm-slim@sha256:f0998f07e1c8e9b5a537a36d4ca451c4a396716763543034a03d417f437af702 AS runner
 WORKDIR /app
 ARG VITE_HOST
 ARG VITE_CORS
