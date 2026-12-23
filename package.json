@@ -35,7 +35,7 @@
     "@solidjs/router": "2.0.0",
     "@solidjs/web": "2.0.3",
     "dotenv": "17.4.2",
-    "hono": "4.13.16",
+    "hono": "4.13.26",
     "ipaddr.js": "2.5.0",
     "nanoid": "5.1.16",
     "prom-client": "^15.1.3",
